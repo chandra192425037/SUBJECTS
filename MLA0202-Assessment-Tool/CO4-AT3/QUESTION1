@@ -1,0 +1,25 @@
+import pandas as pd
+import networkx as nx
+import matplotlib.pyplot as plt
+data = pd.read_csv("E:\datasets\disease_diagnosis_data.csv")
+bn = nx.DiGraph([
+    ("History", "Disease"),
+    ("Fever", "Disease"),
+    ("Cough", "Disease")
+])
+mrf = nx.Graph([
+    ("History", "Disease"),
+    ("Fever", "Disease"),
+    ("Cough", "Disease")
+])
+print(data.head())
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+nx.draw(bn, with_labels=True, node_color="lightblue")
+plt.title("Bayesian Network")
+plt.subplot(1, 2, 2)
+nx.draw(mrf, with_labels=True, node_color="lightgreen")
+plt.title("Markov Random Field")
+plt.show()
+print("chandra 192425037")
+

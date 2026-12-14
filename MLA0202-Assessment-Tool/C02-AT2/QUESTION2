@@ -1,0 +1,18 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.linear_model import LogisticRegression
+emails = [
+    "Win money now",
+    "Claim your free prize",
+    "Meeting at 10 AM",
+    "Project submission tomorrow",
+    "Congratulations you won cash"
+]
+labels = ["Spam", "Spam", "Not Spam", "Not Spam", "Spam"]
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(emails)
+model = LogisticRegression()
+model.fit(X, labels)
+test_email = ["Free cash prize"]
+prediction = model.predict(vectorizer.transform(test_email))
+print("Prediction:", prediction[0])
+
