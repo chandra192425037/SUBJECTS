@@ -1,4 +1,4 @@
-# MY SUBJECTS
+# SUBJECTS
 
 **Consolidated Academic Engineering Coursework & Lab Archive**  
 **Author:** G Chandravardhan Reddy (`192425037`, B.Tech AI & ML)
