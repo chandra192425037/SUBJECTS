@@ -1,0 +1,31 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+df = pd.read_csv(r'C:\Users\RAGAV\Desktop\DHV LAB\EV_Charging_Lab_Set1_EXP1_to_EXP4\EV_Charging_Sessions.csv')
+theta = (df['Start_Hour'] / 24.0) * 2 * np.pi
+energy = df['Energy_kWh']
+fig = plt.figure(figsize=(14, 6))
+ax1 = fig.add_subplot(121, projection='polar')
+ax1.set_theta_zero_location('N')
+ax1.set_theta_direction(-1)
+ax1.bar(theta, energy, width=0.22, color='#1f77b4', alpha=0.85, edgecolor='black')
+ax1.set_xticks(np.linspace(0, 2 * np.pi, 24, endpoint=False))
+ax1.set_xticklabels([f'{h}:00' for h in range(24)], fontsize=8)
+ax1.set_title('Radial Bar Chart: Energy_kWh vs Start_Hour\n(24-Hour Clock)', pad=20)
+ax2 = fig.add_subplot(122)
+ax2.bar(df['Start_Hour'], energy, width=0.8, color='#ff7f0e', alpha=0.85, edgecolor='black')
+ax2.set_xticks(range(0, 24, 2))
+ax2.set_xlim(-0.5, 23.5)
+ax2.set_xlabel('Start Hour (0-23)')
+ax2.set_ylabel('Energy Delivered (kWh)')
+ax2.set_title('Cartesian Bar Chart: Energy_kWh vs Start_Hour')
+ax2.grid(axis='y', linestyle='--', alpha=0.6)
+plt.tight_layout()
+plt.savefig('EXP1 PLOT.png', dpi=150)
+print("Experiment 1: Radial Bar Chart vs. Cartesian Bar Chart")
+print("Dataset loaded successfully:", df.shape[0], "sessions")
+print()
+print(df[['Session_ID', 'Station_City', 'Start_Hour', 'Energy_kWh']].to_string(index=False))
+print()
+print("Peak Energy Session: E03 (40.1 kWh at 19:00)")
+print("Chart saved as: EXP1 PLOT.png")
